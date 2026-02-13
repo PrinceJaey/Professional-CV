@@ -1,0 +1,114 @@
+from fpdf import FPDF
+
+class ProfessionalCV(FPDF):
+    def header(self):
+        # Header: Name and Contact Info
+        self.set_font('Arial', 'B', 18)
+        self.set_text_color(20, 50, 100)  # Dark Blue
+        self.cell(0, 10, 'JIMMY EKEMINI JOSEPH', 0, 1, 'C')
+        
+        self.set_font('Arial', 'B', 10)
+        self.set_text_color(0, 0, 0)
+        self.cell(0, 5, 'Biochemist | Quality Assurance Analyst | HSE Specialist (ISPON)', 0, 1, 'C')
+        
+        self.set_font('Arial', '', 9)
+        self.set_text_color(50, 50, 50)
+        contact_info = "Phone: 0810 627 3825, 0704 211 0074 | Email: jimmyekeminijoseph1@gmail.com"
+        self.cell(0, 5, contact_info, 0, 1, 'C')
+        self.cell(0, 5, "LinkedIn: linkedin.com/in/jimmyekeminijoseph | Uyo, Akwa Ibom State", 0, 1, 'C')
+        self.ln(5)
+        self.set_draw_color(20, 50, 100)
+        self.line(10, self.get_y(), 200, self.get_y())
+        self.ln(5)
+
+    def section_header(self, title):
+        self.set_font('Arial', 'B', 12)
+        self.set_text_color(20, 50, 100)
+        self.set_fill_color(240, 245, 255)
+        self.cell(0, 8, f"  {title}", 0, 1, 'L', fill=True)
+        self.ln(2)
+
+    def entry_title(self, title, date=""):
+        self.set_font('Arial', 'B', 10)
+        self.set_text_color(0, 0, 0)
+        self.cell(140, 5, title, 0, 0)
+        self.set_font('Arial', 'I', 9)
+        self.cell(50, 5, date, 0, 1, 'R')
+
+    def bullet_point(self, text):
+        self.set_font('Arial', '', 9)
+        self.set_text_color(30, 30, 30)
+        self.multi_cell(0, 5, f"- {text}")
+
+# Initialize PDF
+pdf = ProfessionalCV()
+pdf.add_page()
+
+# 1. Professional Summary
+pdf.section_header('PROFESSIONAL SUMMARY')
+summary = ("Analytical and safety-driven Biochemist (3.56/5.0 GPA) with hands-on industrial experience in "
+           "Quality Control (QC) and large-scale water treatment. Recognized for technical vigilance, "
+           "including identifying critical contamination risks in public water systems. Currently "
+           "finalizing HSE Levels 1-3 (ISPON) to complement Red Cross First Aid certification. "
+           "A Digital Scientist proficient in Data Analytics and Generative AI, committed to "
+           "achieving 'Goal Zero' in high-precision energy environments.")
+pdf.set_font('Arial', '', 9)
+pdf.multi_cell(0, 5, summary)
+pdf.ln(3)
+
+# 2. Core Competencies
+pdf.section_header('CORE COMPETENCIES')
+pdf.bullet_point("Industrial Lab Operations: QC Monitoring, Water Purification, Chemical Dosing, Regulatory Compliance.")
+pdf.bullet_point("Safety & Risk: ISPON HSE (In-View), Hazard Analysis (JHA), Red Cross First Aid/CPR Certification.")
+pdf.bullet_point("Digital Intelligence: Generative AI for Scientific Research, Data Analytics, Advanced Excel Modeling.")
+pdf.ln(3)
+
+# 3. Professional Experience
+pdf.section_header('PROFESSIONAL EXPERIENCE')
+pdf.entry_title('Quality Control Personnel (Industrial Trainee) | Akwa Ibom Water Co.', 'Jan 2021 - June 2021')
+pdf.bullet_point("Managed chemical treatment and purification for 1,000,000 liters of water daily per WHO standards.")
+pdf.bullet_point("Identified a critical contamination breach during routine testing, preventing a regional public health crisis.")
+pdf.bullet_point("Optimized dosing through mathematical modeling, significantly reducing reagent waste and operational costs.")
+pdf.ln(2)
+
+pdf.entry_title('Financial Inclusion CDS Member | National Youth Service Corps (NYSC)', 'Jan 2025 - Jan 2026')
+pdf.bullet_point("Leveraged data analysis tools to evaluate and report on financial literacy gaps in host communities.")
+pdf.ln(3)
+
+# 4. Education
+pdf.section_header('EDUCATION')
+pdf.entry_title('B.Sc. Biochemistry (Second Class Upper, 3.56/5.0 GPA)', 'April 2024')
+pdf.set_font('Arial', '', 9)
+pdf.cell(0, 5, 'University of Uyo, Akwa Ibom State', 0, 1)
+pdf.ln(2)
+pdf.entry_title('Senior School Certificate Examination (NECO & WAEC)', '2015')
+pdf.set_font('Arial', '', 9)
+pdf.cell(0, 5, 'Fountain of Knowledge International Academy | Distinction in Data Processing', 0, 1)
+pdf.ln(3)
+
+# 5. Certifications
+pdf.section_header('CERTIFICATIONS')
+pdf.bullet_point("HSE Levels 1, 2, & 3 (ISPON) - Currently Pursuing")
+pdf.bullet_point("Basic First Aid Certificate (Nigerian Red Cross Society) - Feb 2024")
+pdf.bullet_point("Leadership and Capacity Building (De Aftermath Consults) - Nov 2018")
+pdf.ln(3)
+
+# 6. Referees
+pdf.section_header('REFEREES')
+pdf.set_font('Arial', 'B', 9)
+pdf.cell(95, 5, 'Barr. Uwemedimo Nwoko (SAN, Life Bencher)', 0, 0)
+pdf.cell(95, 5, 'Barr. Victor B. Akpan (JP)', 0, 1)
+pdf.set_font('Arial', '', 9)
+pdf.cell(95, 5, 'Phone: 0802 312 9139', 0, 0)
+pdf.cell(95, 5, 'Phone: 0802 300 7691', 0, 1)
+pdf.ln(2)
+pdf.set_font('Arial', 'B', 9)
+pdf.cell(95, 5, 'Mr. Johnson Ekpo', 0, 0)
+pdf.cell(95, 5, 'Mr. Ifeanyichukwu Anagbor', 0, 1)
+pdf.set_font('Arial', '', 9)
+pdf.cell(95, 5, 'Phone: 0704 224 9070', 0, 0)
+pdf.cell(95, 5, 'Phone: 0803 290 9401', 0, 1)
+
+# Save
+pdf.output('Jimmy_Ekemini_Joseph_CV.pdf')
+print("CV Generated Successfully.")
